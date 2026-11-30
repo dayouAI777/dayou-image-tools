@@ -910,7 +910,11 @@ namespace LocalPhotoViewer
                 return;
             }
             int start = _thumbnailPopulationIndex;
-            int end = _uiReady ? Math.Min(start + 128, _thumbnailPopulation.Length) : _thumbnailPopulation.Length;
+            // Reach the current file sooner without filling a large directory in one UI update.
+            int batchSize = _index >= start ? 512 : 128;
+            int end = _uiReady ? Math.Min(start + batchSize, _thumbnailPopulation.Length) : _thumbnailPopulation.Length;
+            bool currentAdded = _index >= start && _index < end;
+            bool currentVisible = IsThumbnailInView(_index);
             _syncingSelection = true;
             _thumbnailList.BeginUpdate();
             try
@@ -919,18 +923,15 @@ namespace LocalPhotoViewer
                 for (int i = start; i < end; i++)
                     items[i - start] = new ListViewItem(Path.GetFileName(_thumbnailPopulation[i]), 0) { Tag = i };
                 if (items.Length > 0) _thumbnailList.Items.AddRange(items);
-                if (_index >= start && _index < end)
-                {
-                    _thumbnailList.Items[_index].Selected = true;
-                    _thumbnailList.Items[_index].Focused = true;
-                    _thumbnailList.EnsureVisible(_index);
-                }
             }
             finally
             {
                 _thumbnailList.EndUpdate();
                 _syncingSelection = false;
             }
+            // AddRange can defer native items until EndUpdate, so scroll only once they are laid out.
+            if (currentAdded || (currentVisible && !IsThumbnailInView(_index)))
+                SyncThumbnailSelection();
             _thumbnailPopulationIndex = end;
             if (end >= _thumbnailPopulation.Length)
             {
@@ -1113,6 +1114,12 @@ namespace LocalPhotoViewer
                 _thumbnailList.EnsureVisible(_index);
             }
             finally { _syncingSelection = false; }
+        }
+
+        private bool IsThumbnailInView(int index)
+        {
+            return index >= 0 && index < _thumbnailList.Items.Count && _thumbnailList.IsHandleCreated &&
+                _thumbnailList.Items[index].Bounds.IntersectsWith(_thumbnailList.ClientRectangle);
         }
 
         private static bool IsSupportedImage(string path)
