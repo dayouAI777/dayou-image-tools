@@ -407,7 +407,8 @@ namespace LocalPhotoViewer
 
         private void OpenImageCompare()
         {
-            using (ImageCompareForm dialog = new ImageCompareForm()) dialog.ShowDialog(this);
+            string currentPath = _index >= 0 && _index < _files.Count ? _files[_index] : null;
+            using (ImageCompareForm dialog = new ImageCompareForm(currentPath)) dialog.ShowDialog(this);
         }
 
         private void ShowCurrentInfo()

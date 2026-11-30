@@ -1,5 +1,5 @@
 #define MyAppName "大有图片工具"
-#define MyAppVersion "1.3.12"
+#define MyAppVersion "1.3.13"
 #define MyAppExeName "DayouImageTools.exe"
 
 [Setup]
