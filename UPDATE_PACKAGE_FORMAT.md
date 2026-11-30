@@ -41,6 +41,6 @@ dayou-image-tools-1.3.9.dayouupdate
 - 包内文件路径和目标路径都不能使用绝对路径或 `..`。升级程序会校验文件数量、解压大小与 SHA-256，不会解压清单未列出的文件。
 - 更新前会请求主程序正常关闭，把即将替换的文件备份到 `%LOCALAPPDATA%\大有图片工具\UpdateBackups`；部署失败时自动还原。成功后启动主程序。
 - 更新包不能直接写入正在运行的 `DayouImageToolsUpdater.exe`。1.3.5 起通过候补文件和独立助手完成替换；1.3.4 可安装该候补文件，因此无需完整安装程序。1.3.3 及更早版本需要先运行一次完整安装程序。
-- 在线更新从 `dayouAI777/dayou-image-tools` 的最新正式 GitHub Release 检查；Release 标签必须是 `v1.2.3` 这种版本号，并且要附带 `.dayouupdate` 资产。升级器会验证下载地址为 GitHub HTTPS 域名、资产大小、GitHub 提供的 SHA-256 摘要，以及包内逐文件 SHA-256。
+- 从 1.3.14 起，在线更新从 Gitee 仓库的最新正式发行版读取。标签须为 v1.2.3 这样的版本号，附件名须为 dayou-image-tools-v1.2.3.dayouupdate，发行说明必须含对应的 SHA256 (附件名): 哈希值。升级器会校验下载来源、附件大小、SHA-256 和包内逐文件 SHA-256。
 
-下次制作更新时，先构建程序，再运行 `python tools/make_update_package.py --version 1.3.9` 自动复制当前程序文件和升级器候补文件、生成含 SHA-256 的清单并打成 `.dayouupdate`。将该包上传到同版本的 GitHub Release。用户打开“升级大有图片工具”，检查、下载并确认后即可部署；首次启动新版主程序时会自动替换已安装的升级器。
+下次制作更新时，先构建程序，再运行 `python tools/make_update_package.py --version 1.3.14` 自动复制当前程序文件和升级器候补文件、生成含 SHA-256 的清单并打成 `.dayouupdate`。将该包上传到同版本的 Gitee 发行版。用户打开“升级大有图片工具”，检查、下载并确认后即可部署；首次启动新版主程序时会自动替换已安装的升级器。

@@ -4,7 +4,7 @@
 
 ## 启动
 
-安装版：运行 GitHub Releases 提供的最新版安装程序，可选择安装目录，并在安装后将“大有图片工具”加入图片文件的“打开方式”。安装不会改变现有的默认打开程序。
+安装版：从项目发行版页面下载安装程序，可选择安装目录，并在安装后将“大有图片工具”加入图片文件的“打开方式”。安装不会改变现有的默认打开程序。
 
 开发启动：双击 `run.cmd`，或把图片/文件夹拖入窗口。也可以传入路径：
 
@@ -53,13 +53,13 @@ run.cmd "D:\Pictures"
 
 ## 升级
 
-1.3.10 可从更新中心直接安装。1.3.7 修复升级完成后的关闭按钮无响应：即使启动新版失败，更新器也会关闭并提示错误；在线检查和更新包下载会自动重试，网络中断时显示重试状态。更新包继续携带新版升级器与替换助手：1.3.4 及以上版本可从更新中心安装，主程序首次启动时会等待旧升级器退出并自动替换；1.3.3 及更早版本需先运行一次完整安装程序。1.3.5 增强文字水印并固定使用 TLS 1.2 连接 GitHub，修复部分 Windows 环境中在线检查和下载失败的问题。若在线检查仍失败，可用浏览器下载 `.dayouupdate` 后在更新中心选择。
+从 1.3.14 起，更新中心通过 [Gitee 发行版](https://gitee.com/dayouAI777/daya-image-viewer/releases/latest) 检查和下载更新。更新中心会校验文件大小、SHA-256 和包内文件清单，再备份和安装，失败时自动回滚。
 
-开始菜单提供“升级大有图片工具”。从 1.3.0 起，升级程序可通过公开 GitHub Releases 检查新版、显示更新说明、下载 `.dayouupdate` 并校验 GitHub 提供的 SHA-256 摘要；确认后再由本地部署器校验包内文件清单、备份旧文件并更新，失败时自动回滚。1.3.1 修正了独立升级器的 .NET Framework TLS 目标配置并增加网络诊断；1.3.2 修正了 GitHub Release 附件列表的解析兼容性；1.3.4 加强了升级器的进程退出检测、文件占用重试和本地诊断日志；1.3.5 起更新包可携带并自动替换新版升级器；1.3.6 修复了升级完成后的关闭与启动操作；1.3.7 进一步修复关闭按钮无响应。也可以继续选择本地 `.dayouupdate` 或 ZIP 包。1.3.4 及以上版本可通过更新中心安装后续发布版本；1.3.3 及更早版本需要完整安装程序更新一次。更新包制作脚本和规范见 `tools\\make_update_package.py` 与 `UPDATE_PACKAGE_FORMAT.md`。
+已安装 1.3.4 至 1.3.13 的用户，可在旧更新中心升级到 1.3.14。若旧更新中心连不上 GitHub，也可从 Gitee 下载 1.3.14 的 .dayouupdate，在旧更新中心选中更新包。升级完成后点击“关闭并启动”，主程序会自动替换旧升级器。1.3.3 及更早版本需要先用完整安装程序升级一次。
 
 ### 发布在线更新
 
-版本提交到 `main` 后，GitHub Actions 会自动构建并发布 Release，上传安装程序与 `.dayouupdate` 更新包。无需手工创建 Release 或上传附件。完整步骤、版本号需要同步的位置和常见故障处理见 [`RELEASE_PROCESS.md`](RELEASE_PROCESS.md)。
+过渡版本 1.3.14 同时发布到 Gitee 和原 GitHub 仓库。后续版本将源码和发行版发布到 Gitee。发布说明及附件校验流程见 [RELEASE_PROCESS.md](RELEASE_PROCESS.md)。
 
 ## 范围与限制
 
@@ -70,4 +70,4 @@ run.cmd "D:\Pictures"
 
 ## 构建
 
-双击 `build.cmd` 生成 x64 主程序和升级程序。如果 `third_party\Magick.NET` 中缺少运行库，构建脚本会从 NuGet 下载固定版本 15.0.0 并恢复所需 DLL。安装包由 Inno Setup 使用 `setup.iss` 生成。更新包可在构建后运行 `python tools\make_update_package.py --version 1.3.10`，输出到 `bin\大有图片工具_v1.3.10.dayouupdate`。构建使用 Windows 自带的 .NET Framework C# 编译器、WinForms、`System.Drawing` 和第三方 Magick.NET 解码库。第三方许可文本随安装包放在 `licenses` 文件夹中。
+双击 `build.cmd` 生成 x64 主程序和升级程序。如果 `third_party\Magick.NET` 中缺少运行库，构建脚本会从 NuGet 下载固定版本 15.0.0 并恢复所需 DLL。安装包由 Inno Setup 使用 `setup.iss` 生成。更新包可在构建后运行 `python tools\make_update_package.py --version 1.3.14`，输出到 `bin\大有图片工具_v1.3.14.dayouupdate`。构建使用 Windows 自带的 .NET Framework C# 编译器、WinForms、`System.Drawing` 和第三方 Magick.NET 解码库。第三方许可文本随安装包放在 `licenses` 文件夹中。

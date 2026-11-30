@@ -43,7 +43,7 @@ copy /y "%MAGICK%\Magick.NET-Q8-x64.dll" "%ROOT%bin\Magick.NET-Q8-x64.dll" >nul
 copy /y "%MAGICK%\Magick.NET.Core.dll" "%ROOT%bin\Magick.NET.Core.dll" >nul
 copy /y "%MAGICK%\Magick.Native-Q8-x64.dll" "%ROOT%bin\Magick.Native-Q8-x64.dll" >nul
 copy /y "%ROOT%bin\DayouImageTools.exe" "%ROOT%bin\LocalPhotoViewer.exe" >nul
-"%CSC%" /nologo /target:winexe /platform:x64 /win32icon:"%ROOT%DayouImageTools.ico" /out:"%ROOT%bin\DayouImageToolsUpdater.exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Xml.Linq.dll /reference:System.Web.Extensions.dll "%ROOT%UpdaterAssemblyInfo.cs" "%ROOT%GitHubReleaseClient.cs" "%ROOT%UpdaterProgram.cs"
+"%CSC%" /nologo /target:winexe /platform:x64 /win32icon:"%ROOT%DayouImageTools.ico" /out:"%ROOT%bin\DayouImageToolsUpdater.exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Xml.Linq.dll /reference:System.Web.Extensions.dll "%ROOT%UpdaterAssemblyInfo.cs" "%ROOT%GiteeReleaseClient.cs" "%ROOT%UpdaterProgram.cs"
 if errorlevel 1 exit /b 1
 echo Built: "%ROOT%bin\DayouImageTools.exe"
 echo Built: "%ROOT%bin\DayouImageToolsUpdater.exe"

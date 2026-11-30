@@ -392,7 +392,7 @@ namespace DayouImageToolsUpdater
         private readonly Button _onlineButton;
         private readonly Button _closeButton;
         private UpdatePackageInfo _package;
-        private GitHubReleaseInfo _onlineRelease;
+        private GiteeReleaseInfo _onlineRelease;
         private Version _installedVersion;
         private bool _working;
         private bool _installationValid;
@@ -537,10 +537,10 @@ namespace DayouImageToolsUpdater
             _working = true;
             _onlineButton.Enabled = false;
             _status.ForeColor = Color.FromArgb(45, 98, 111);
-            _status.Text = "正在连接 GitHub 检查更新…";
+            _status.Text = "正在连接 Gitee 检查更新…";
             Task.Run(delegate
             {
-                return GitHubReleaseClient.GetLatestRelease(delegate(int nextAttempt)
+                return GiteeReleaseClient.GetLatestRelease(delegate(int nextAttempt)
                 {
                     try
                     {
@@ -551,7 +551,7 @@ namespace DayouImageToolsUpdater
                     }
                     catch (InvalidOperationException) { }
                 });
-            }).ContinueWith(delegate(Task<GitHubReleaseInfo> task)
+            }).ContinueWith(delegate(Task<GiteeReleaseInfo> task)
             {
                 try
                 {
@@ -567,12 +567,12 @@ namespace DayouImageToolsUpdater
                             return;
                         }
 
-                        GitHubReleaseInfo release = task.Result;
+                        GiteeReleaseInfo release = task.Result;
                         if (release == null)
                         {
                             _onlineRelease = null;
                             _onlineButton.Text = "检查在线更新";
-                            _status.Text = "GitHub 仓库还没有发布正式版本。";
+                            _status.Text = "Gitee 仓库还没有发布正式版本。";
                             return;
                         }
                         if (release.Version <= _installedVersion)
@@ -588,7 +588,7 @@ namespace DayouImageToolsUpdater
                         _status.Text = "发现新版本 " + release.Version + "（当前 " + _installedVersion + "），点击左下角按钮下载。";
                         _status.ForeColor = Color.FromArgb(45, 98, 111);
                         _fileList.Items.Clear();
-                        _fileList.Items.Add("GitHub Release：" + release.Name);
+                        _fileList.Items.Add("Gitee 发行版：" + release.Name);
                         _fileList.Items.Add("发布时间：" + release.PublishedAt);
                         _fileList.Items.Add("更新说明：");
                         string notes = String.IsNullOrWhiteSpace(release.Notes) ? "此版本没有附带更新说明。" : release.Notes;
@@ -606,7 +606,7 @@ namespace DayouImageToolsUpdater
 
         private void DownloadOnlineUpdate()
         {
-            GitHubReleaseInfo release = _onlineRelease;
+            GiteeReleaseInfo release = _onlineRelease;
             if (release == null || _working)
                 return;
 
@@ -614,10 +614,10 @@ namespace DayouImageToolsUpdater
             _onlineButton.Enabled = false;
             _applyButton.Enabled = false;
             _status.ForeColor = Color.FromArgb(45, 98, 111);
-            _status.Text = "正在从 GitHub 下载版本 " + release.Version + "…";
+            _status.Text = "正在从 Gitee 下载版本 " + release.Version + "…";
             Task.Run(delegate
             {
-                return GitHubReleaseClient.DownloadAsset(release, delegate(long received, long total)
+                return GiteeReleaseClient.DownloadAsset(release, delegate(long received, long total)
                     {
                         try
                         {
@@ -668,7 +668,7 @@ namespace DayouImageToolsUpdater
                             _package = null;
                             _applyButton.Enabled = false;
                             _status.ForeColor = Color.FromArgb(174, 61, 49);
-                            _status.Text = "下载包版本与 GitHub Release 标签不一致，已拒绝安装。";
+                            _status.Text = "下载包版本与 Gitee 发行版标签不一致，已拒绝安装。";
                         }
                     });
                 }
